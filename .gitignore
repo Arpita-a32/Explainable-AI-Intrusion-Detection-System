@@ -1,0 +1,23 @@
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Dataset files
+data/CIC-IDS2017/*.csv
+
+# Generated model files
+models/*.pkl
+
+# Editor settings
+.vscode/
+
+# System files
+.DS_Store

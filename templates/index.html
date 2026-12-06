@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>XAI-IDS | Cybersecurity Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">X</div>
+
+            <div>
+                <h2>XAI-IDS</h2>
+                <span>SECURITY SYSTEM</span>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#upload">⇧ Upload Dataset</a>
+            <a href="#results">◈ Detection Results</a>
+            <a href="#xai">⌘ XAI Analysis</a>
+            <a href="#about">ⓘ About Project</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            SYSTEM READY
+            <p>MLP + LIME + SHAP</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <p class="small-label">CYBERSECURITY / OVERVIEW</p>
+                <h1>Security Dashboard</h1>
+            </div>
+
+            <div class="system-status">
+                <span class="online-dot"></span>
+                Model Loaded
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="welcome">
+
+                <div>
+                    <p class="small-label">AI-POWERED SECURITY</p>
+
+                    <h2>Network Intrusion Detection</h2>
+
+                    <p>
+                        Monitor network traffic and identify
+                        suspicious activity using Explainable AI.
+                    </p>
+                </div>
+
+                <div class="shield">⬡</div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Traffic Overview</h2>
+                    <p>Results from the latest uploaded dataset</p>
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card blue">
+                    <span>TOTAL RECORDS</span>
+                    <h2>{{ total|default("—", true) }}</h2>
+                    <p>Processed network flows</p>
+                </div>
+
+                <div class="stat-card green">
+                    <span>BENIGN TRAFFIC</span>
+                    <h2>{{ benign|default("—", true) }}</h2>
+                    <p>Predicted normal traffic</p>
+                </div>
+
+                <div class="stat-card red">
+                    <span>ATTACK CLASSES</span>
+                    <h2>{{ attacks|default("—", true) }}</h2>
+                    <p>Predicted non-BENIGN flows</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPLOAD DATASET -->
+        <section id="upload" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Upload Network Dataset</h2>
+                    <p>Upload a CIC-IDS2017 CSV file for classification</p>
+                </div>
+
+                <span class="tag">CSV INPUT</span>
+
+            </div>
+
+
+            <form action="{{ url_for('upload') }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">⇧</div>
+
+                    <h3>Select Network Traffic CSV</h3>
+
+                    <p>
+                        Choose a CSV file containing network-flow
+                        features used by the trained model.
+                    </p>
+
+                    <input
+                        type="file"
+                        name="file"
+                        accept=".csv"
+                        required
+                    >
+
+                    <button type="submit" class="primary-btn">
+                        Analyze Network Traffic
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <p class="upload-note">
+                Maximum file size: 500 MB.
+                First 5,000 records are analyzed.
+            </p>
+
+
+            <!-- ERROR MESSAGE -->
+            {% if error %}
+
+            <div class="error-message">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- DETECTION RESULTS -->
+        {% if uploaded|default(false) %}
+
+        <section id="results" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Detection Results</h2>
+                    <p>Classification summary from your uploaded file</p>
+                </div>
+
+                <span class="tag success">
+                    ANALYSIS COMPLETE
+                </span>
+
+            </div>
+
+
+            <!-- CLASS DISTRIBUTION -->
+            <div class="class-list">
+
+                {% for label, count in class_counts.items() %}
+
+                <div class="class-item">
+
+                    <div class="class-info">
+                        <span>{{ label }}</span>
+                        <strong>{{ count }}</strong>
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-fill"
+                            data-percentage="{{ ((count / total * 100) if total else 0)|round(2) }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- INDIVIDUAL PREDICTIONS -->
+            <h3 class="table-title">
+                Individual Predictions
+            </h3>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Record</th>
+                            <th>Predicted Class</th>
+                            <th>Model Confidence</th>
+                            <th>Class Probabilities</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for item in results %}
+
+                        <tr>
+
+                            <td>{{ item.row }}</td>
+
+                            <td>
+                                <span class="prediction-label">
+                                    {{ item.prediction }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ item.confidence }}%
+                            </td>
+
+                            <td>
+
+                                <details class="probability-details">
+
+                                    <summary>
+                                        View Probabilities
+                                    </summary>
+
+                                    <div class="probability-list">
+
+                                        {% for class_name, probability in item.probabilities.items() %}
+
+                                        <div class="probability-row">
+                                            <span>{{ class_name }}</span>
+                                            <strong>{{ probability }}%</strong>
+                                        </div>
+
+                                        {% endfor %}
+
+                                    </div>
+
+                                </details>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4">
+                                No prediction results available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p class="upload-note">
+                Showing up to 20 records. Confidence is the model's
+                highest class probability, not a guarantee that
+                the prediction is correct.
+            </p>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- EXPLAINABLE AI ANALYSIS -->
+        <section id="xai" class="panel">
+
+
+            <!-- XAI STATUS MESSAGE -->
+            {% if xai_message %}
+
+            <div class="upload-note">
+                {{ xai_message }}
+            </div>
+
+            {% endif %}
+
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Explainable AI Analysis</h2>
+                    <p>Understand how the model makes predictions</p>
+                </div>
+
+            </div>
+
+
+            <!-- LIME AND SHAP CARDS -->
+            <div class="xai-grid">
+
+
+                <!-- LIME -->
+                <div class="xai-card">
+
+                    <div class="xai-icon">L</div>
+
+                    <h3>LIME Explanation</h3>
+
+                    <p>
+                        View the LIME explanation generated
+                        for the selected uploaded network record.
+                    </p>
+
+                    <a href="{{ url_for('lime_report') }}"
+                       target="_blank">
+                        View LIME Report →
+                    </a>
+
+                </div>
+
+
+                <!-- SHAP -->
+                <div class="xai-card">
+
+                    <div class="xai-icon">S</div>
+
+                    <h3>SHAP Explanation</h3>
+
+                    <p>
+                        View the SHAP feature contribution
+                        graph for the selected uploaded record.
+                    </p>
+
+                    <a href="{{ url_for('shap_image') }}"
+                       target="_blank">
+                        View SHAP Graph →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            {% if not xai_message %}
+
+            <p class="upload-note">
+                Upload a CSV dataset to generate fresh
+                LIME and SHAP explanations.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ABOUT PROJECT -->
+        <section id="about" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>About XAI-IDS</h2>
+                    <p>Project architecture and technologies</p>
+                </div>
+
+            </div>
+
+
+            <div class="about-grid">
+
+                <div>
+                    <h3>MLP Classifier</h3>
+                    <p>
+                        Multi-Layer Perceptron model for
+                        network traffic classification.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>CIC-IDS2017</h3>
+                    <p>
+                        Network intrusion detection dataset
+                        used for model training.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>LIME</h3>
+                    <p>
+                        Explains individual model predictions
+                        using local approximations.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>SHAP</h3>
+                    <p>
+                        Explains feature contributions
+                        to model predictions.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            XAI-IDS | Explainable AI Intrusion Detection System
+
+            <p>Academic Project</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- PROGRESS BAR SCRIPT -->
+<script>
+
+document.querySelectorAll(".progress-fill").forEach(function(bar) {
+
+    const percentage = Number(bar.dataset.percentage);
+
+    if (Number.isFinite(percentage)) {
+
+        bar.style.width =
+            Math.min(100, Math.max(0, percentage)) + "%";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
