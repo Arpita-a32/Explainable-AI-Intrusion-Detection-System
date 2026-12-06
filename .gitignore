@@ -21,3 +21,13 @@ models/*.pkl
 
 # System files
 .DS_Store
+# Local user database
+users.db
+
+# Backup files
+app_backup.py
+*_backup.html
+*_backup.css
+
+# Test cache
+.pytest_cache/

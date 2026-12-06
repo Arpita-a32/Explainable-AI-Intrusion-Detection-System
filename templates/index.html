@@ -1,15 +1,413 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XAI-IDS | Security Dashboard</title>
 
-    <title>XAI-IDS | Cybersecurity Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+        body {
+            font-family: Arial, sans-serif;
+            background: #081426;
+            color: #e5eefb;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            background: #0d1d33;
+            border-right: 1px solid #203957;
+            padding: 28px 18px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .brand {
+            color: #38bdf8;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .brand-subtitle {
+            color: #8297b1;
+            font-size: 12px;
+            margin-bottom: 40px;
+        }
+
+        .nav-heading {
+            color: #7187a3;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 25px 10px 12px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 14px;
+            color: #aebed2;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #123b60;
+            color: #38bdf8;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .logout {
+            display: block;
+            text-align: center;
+            background: #7f1d35;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .logout:hover {
+            background: #a51e45;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .topbar p {
+            color: #91a6c0;
+            font-size: 14px;
+        }
+
+        .user-badge {
+            background: #142c48;
+            border: 1px solid #28517d;
+            padding: 12px 18px;
+            border-radius: 10px;
+            color: #7dd3fc;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(120deg, #123b60, #0e263f);
+            border: 1px solid #28517d;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 28px;
+        }
+
+        .hero h2 {
+            color: #7dd3fc;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #c2d4e9;
+            line-height: 1.7;
+            max-width: 750px;
+        }
+
+        /* STAT CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #10243c;
+            border: 1px solid #24415f;
+            border-radius: 13px;
+            padding: 23px;
+        }
+
+        .stat-card h3 {
+            color: #9bb0c9;
+            font-size: 13px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .stat-card .number {
+            font-size: 31px;
+            font-weight: bold;
+            color: #e8f3ff;
+        }
+
+        .total {
+            border-top: 3px solid #38bdf8;
+        }
+
+        .benign {
+            border-top: 3px solid #4ade80;
+        }
+
+        .attacks {
+            border-top: 3px solid #fb7185;
+        }
+
+        /* PANEL */
+
+        .panel {
+            background: #10243c;
+            border: 1px solid #24415f;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .panel-description {
+            color: #91a6c0;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* UPLOAD */
+
+        .upload-box {
+            border: 2px dashed #38658e;
+            border-radius: 12px;
+            padding: 35px 20px;
+            text-align: center;
+            background: #0b1c30;
+        }
+
+        .upload-icon {
+            font-size: 37px;
+            margin-bottom: 12px;
+        }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            color: #c7d8ea;
+        }
+
+        button {
+            background: #0284c7;
+            border: none;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 17px;
+            line-height: 1.5;
+        }
+
+        .error {
+            background: #4c1d2c;
+            color: #fecdd3;
+            border: 1px solid #9f3853;
+        }
+
+        .success {
+            background: #123d31;
+            color: #bbf7d0;
+            border: 1px solid #267a57;
+        }
+
+        /* RESULTS */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #28415c;
+            font-size: 13px;
+        }
+
+        th {
+            color: #7dd3fc;
+            background: #0b1c30;
+        }
+
+        td {
+            color: #d5e3f2;
+        }
+
+        .attack-label {
+            color: #fb7185;
+            font-weight: bold;
+        }
+
+        .benign-label {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        /* XAI LINKS */
+
+        .xai-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .xai-card {
+            background: #0b1c30;
+            border: 1px solid #28517d;
+            padding: 22px;
+            border-radius: 11px;
+        }
+
+        .xai-card h3 {
+            color: #7dd3fc;
+            margin-bottom: 10px;
+        }
+
+        .xai-card p {
+            color: #91a6c0;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 17px;
+        }
+
+        .xai-card a {
+            display: inline-block;
+            color: white;
+            background: #075985;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .xai-card a:hover {
+            background: #0369a1;
+        }
+
+        .footer {
+            color: #7187a3;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                width: calc(100% - 190px);
+                padding: 22px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand-subtitle {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-bottom {
+                position: static;
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 18px;
+            }
+
+            .xai-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -17,105 +415,142 @@
 <div class="layout">
 
     <!-- SIDEBAR -->
+
     <aside class="sidebar">
 
-        <div class="brand">
-            <div class="brand-icon">X</div>
+        <div class="brand">🛡 XAI-IDS</div>
 
-            <div>
-                <h2>XAI-IDS</h2>
-                <span>SECURITY SYSTEM</span>
-            </div>
+        <div class="brand-subtitle">
+            Explainable Intrusion Detection
         </div>
 
-        <p class="menu-title">MAIN MENU</p>
+        <div class="nav-heading">MAIN MENU</div>
 
-        <nav>
-            <a href="#dashboard" class="active">▦ Dashboard</a>
-            <a href="#upload">⇧ Upload Dataset</a>
-            <a href="#results">◈ Detection Results</a>
-            <a href="#xai">⌘ XAI Analysis</a>
-            <a href="#about">ⓘ About Project</a>
-        </nav>
+        <a href="#dashboard" class="nav-link active">
+            ◈ Dashboard
+        </a>
+
+        <a href="#upload" class="nav-link">
+            ↑ Upload Dataset
+        </a>
+
+        <a href="#results" class="nav-link">
+            ▤ Predictions
+        </a>
+
+        <div class="nav-heading">EXPLAINABLE AI</div>
+
+        <a href="#explanations" class="nav-link">
+            ◉ LIME & SHAP
+        </a>
 
         <div class="sidebar-bottom">
-            <span class="online-dot"></span>
-            SYSTEM READY
-            <p>MLP + LIME + SHAP</p>
+            <a href="{{ url_for('logout') }}" class="logout">
+                ↪ Logout
+            </a>
         </div>
 
     </aside>
 
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
 
-        <!-- HEADER -->
+    <main class="main" id="dashboard">
+
+        <!-- TOP BAR -->
+
         <header class="topbar">
 
             <div>
-                <p class="small-label">CYBERSECURITY / OVERVIEW</p>
                 <h1>Security Dashboard</h1>
+
+                <p>
+                    AI-powered Network Intrusion Detection System
+                </p>
             </div>
 
-            <div class="system-status">
-                <span class="online-dot"></span>
-                Model Loaded
+            <div class="user-badge">
+                👤 {{ user.name }}
             </div>
 
         </header>
 
 
-        <!-- DASHBOARD -->
-        <section id="dashboard">
+        <!-- WELCOME SECTION -->
 
-            <div class="welcome">
+        <section class="hero">
 
-                <div>
-                    <p class="small-label">AI-POWERED SECURITY</p>
+            <h2>Welcome to XAI-IDS 🚀</h2>
 
-                    <h2>Network Intrusion Detection</h2>
+            <p>
+                Monitor network traffic using an AI-based intrusion
+                detection system. Upload your network traffic dataset
+                to identify suspicious activities and understand model
+                predictions through Explainable AI techniques such as
+                LIME and SHAP.
+            </p>
 
-                    <p>
-                        Monitor network traffic and identify
-                        suspicious activity using Explainable AI.
-                    </p>
+        </section>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="message {{ 'success' if category == 'success' else 'error' }}">
+                    {{ message }}
                 </div>
 
-                <div class="shield">⬡</div>
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+            <div class="message error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card total">
+
+                <h3>Total Analyzed Records</h3>
+
+                <div class="number">
+                    {{ total if total is defined else 0 }}
+                </div>
 
             </div>
 
 
-            <div class="section-heading">
+            <div class="stat-card benign">
 
-                <div>
-                    <h2>Traffic Overview</h2>
-                    <p>Results from the latest uploaded dataset</p>
+                <h3>Benign Traffic</h3>
+
+                <div class="number">
+                    {{ benign if benign is defined else 0 }}
                 </div>
 
             </div>
 
 
-            <!-- STATISTICS -->
-            <div class="stats-grid">
+            <div class="stat-card attacks">
 
-                <div class="stat-card blue">
-                    <span>TOTAL RECORDS</span>
-                    <h2>{{ total|default("—", true) }}</h2>
-                    <p>Processed network flows</p>
-                </div>
+                <h3>Detected Attacks</h3>
 
-                <div class="stat-card green">
-                    <span>BENIGN TRAFFIC</span>
-                    <h2>{{ benign|default("—", true) }}</h2>
-                    <p>Predicted normal traffic</p>
-                </div>
-
-                <div class="stat-card red">
-                    <span>ATTACK CLASSES</span>
-                    <h2>{{ attacks|default("—", true) }}</h2>
-                    <p>Predicted non-BENIGN flows</p>
+                <div class="number">
+                    {{ attacks if attacks is defined else 0 }}
                 </div>
 
             </div>
@@ -123,34 +558,32 @@
         </section>
 
 
-        <!-- UPLOAD DATASET -->
-        <section id="upload" class="panel">
+        <!-- CSV UPLOAD -->
 
-            <div class="section-heading">
+        <section class="panel" id="upload">
 
-                <div>
-                    <h2>Upload Network Dataset</h2>
-                    <p>Upload a CIC-IDS2017 CSV file for classification</p>
-                </div>
+            <h2>📁 Upload Network Traffic Dataset</h2>
 
-                <span class="tag">CSV INPUT</span>
+            <p class="panel-description">
+                Upload a compatible CIC-IDS2017 CSV file for
+                intrusion detection and prediction analysis.
+                The application processes up to 5,000 rows per upload.
+            </p>
 
-            </div>
+            <form
+                action="{{ url_for('upload') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
 
+                <div class="upload-box">
 
-            <form action="{{ url_for('upload') }}"
-                  method="POST"
-                  enctype="multipart/form-data">
-
-                <div class="upload-area">
-
-                    <div class="upload-icon">⇧</div>
+                    <div class="upload-icon">📊</div>
 
                     <h3>Select Network Traffic CSV</h3>
 
-                    <p>
-                        Choose a CSV file containing network-flow
-                        features used by the trained model.
+                    <p class="panel-description">
+                        Supported format: CSV
                     </p>
 
                     <input
@@ -160,7 +593,7 @@
                         required
                     >
 
-                    <button type="submit" class="primary-btn">
+                    <button type="submit">
                         Analyze Network Traffic
                     </button>
 
@@ -168,78 +601,23 @@
 
             </form>
 
-
-            <p class="upload-note">
-                Maximum file size: 500 MB.
-                First 5,000 records are analyzed.
-            </p>
-
-
-            <!-- ERROR MESSAGE -->
-            {% if error %}
-
-            <div class="error-message">
-                {{ error }}
-            </div>
-
-            {% endif %}
-
         </section>
 
 
-        <!-- DETECTION RESULTS -->
-        {% if uploaded|default(false) %}
+        <!-- PREDICTION RESULTS -->
 
-        <section id="results" class="panel">
+        {% if uploaded %}
 
-            <div class="section-heading">
+        <section class="panel" id="results">
 
-                <div>
-                    <h2>Detection Results</h2>
-                    <p>Classification summary from your uploaded file</p>
-                </div>
+            <h2>📈 Prediction Results</h2>
 
-                <span class="tag success">
-                    ANALYSIS COMPLETE
-                </span>
+            <p class="panel-description">
+                Results generated by the trained Multi-Layer Perceptron model.
+                Showing up to 20 records.
+            </p>
 
-            </div>
-
-
-            <!-- CLASS DISTRIBUTION -->
-            <div class="class-list">
-
-                {% for label, count in class_counts.items() %}
-
-                <div class="class-item">
-
-                    <div class="class-info">
-                        <span>{{ label }}</span>
-                        <strong>{{ count }}</strong>
-                    </div>
-
-                    <div class="progress">
-
-                        <div
-                            class="progress-fill"
-                            data-percentage="{{ ((count / total * 100) if total else 0)|round(2) }}">
-                        </div>
-
-                    </div>
-
-                </div>
-
-                {% endfor %}
-
-            </div>
-
-
-            <!-- INDIVIDUAL PREDICTIONS -->
-            <h3 class="table-title">
-                Individual Predictions
-            </h3>
-
-            <div class="table-container">
+            <div class="table-wrapper">
 
                 <table>
 
@@ -247,63 +625,28 @@
                         <tr>
                             <th>Record</th>
                             <th>Predicted Class</th>
-                            <th>Model Confidence</th>
-                            <th>Class Probabilities</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
 
-
                     <tbody>
 
-                        {% for item in results %}
+                        {% for result in results %}
 
                         <tr>
 
-                            <td>{{ item.row }}</td>
+                            <td>{{ loop.index }}</td>
+
+                            <td>{{ result.prediction }}</td>
 
                             <td>
-                                <span class="prediction-label">
-                                    {{ item.prediction }}
-                                </span>
+                                {% if result.prediction|string|upper == 'BENIGN' %}
+                                    <span class="benign-label">BENIGN</span>
+                                {% else %}
+                                    <span class="attack-label">SUSPICIOUS</span>
+                                {% endif %}
                             </td>
 
-                            <td>
-                                {{ item.confidence }}%
-                            </td>
-
-                            <td>
-
-                                <details class="probability-details">
-
-                                    <summary>
-                                        View Probabilities
-                                    </summary>
-
-                                    <div class="probability-list">
-
-                                        {% for class_name, probability in item.probabilities.items() %}
-
-                                        <div class="probability-row">
-                                            <span>{{ class_name }}</span>
-                                            <strong>{{ probability }}%</strong>
-                                        </div>
-
-                                        {% endfor %}
-
-                                    </div>
-
-                                </details>
-
-                            </td>
-
-                        </tr>
-
-                        {% else %}
-
-                        <tr>
-                            <td colspan="4">
-                                No prediction results available.
-                            </td>
                         </tr>
 
                         {% endfor %}
@@ -314,145 +657,95 @@
 
             </div>
 
+            <br>
 
-            <p class="upload-note">
-                Showing up to 20 records. Confidence is the model's
-                highest class probability, not a guarantee that
-                the prediction is correct.
+            <p class="panel-description">
+                Prediction counts by class:
             </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Traffic Class</th>
+                            <th>Number of Records</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for label, count in class_counts.items() %}
+
+                        <tr>
+                            <td>{{ label }}</td>
+                            <td>{{ count }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </section>
 
         {% endif %}
 
 
-        <!-- EXPLAINABLE AI ANALYSIS -->
-        <section id="xai" class="panel">
+        <!-- XAI SECTION -->
 
+        <section class="panel" id="explanations">
 
-            <!-- XAI STATUS MESSAGE -->
-            {% if xai_message %}
+            <h2>🧠 Explainable AI Analysis</h2>
 
-            <div class="upload-note">
-                {{ xai_message }}
-            </div>
-
-            {% endif %}
-
-
-            <div class="section-heading">
-
-                <div>
-                    <h2>Explainable AI Analysis</h2>
-                    <p>Understand how the model makes predictions</p>
-                </div>
-
-            </div>
-
-
-            <!-- LIME AND SHAP CARDS -->
-            <div class="xai-grid">
-
-
-                <!-- LIME -->
-                <div class="xai-card">
-
-                    <div class="xai-icon">L</div>
-
-                    <h3>LIME Explanation</h3>
-
-                    <p>
-                        View the LIME explanation generated
-                        for the selected uploaded network record.
-                    </p>
-
-                    <a href="{{ url_for('lime_report') }}"
-                       target="_blank">
-                        View LIME Report →
-                    </a>
-
-                </div>
-
-
-                <!-- SHAP -->
-                <div class="xai-card">
-
-                    <div class="xai-icon">S</div>
-
-                    <h3>SHAP Explanation</h3>
-
-                    <p>
-                        View the SHAP feature contribution
-                        graph for the selected uploaded record.
-                    </p>
-
-                    <a href="{{ url_for('shap_image') }}"
-                       target="_blank">
-                        View SHAP Graph →
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            {% if not xai_message %}
-
-            <p class="upload-note">
-                Upload a CSV dataset to generate fresh
-                LIME and SHAP explanations.
+            <p class="panel-description">
+                Understand why the machine learning model makes
+                a particular prediction using LIME and SHAP.
             </p>
 
+            {% if xai_message %}
+
+                <div class="message success">
+                    {{ xai_message }}
+                </div>
+
             {% endif %}
 
-        </section>
+            <div class="xai-links">
 
+                <div class="xai-card">
 
-        <!-- ABOUT PROJECT -->
-        <section id="about" class="panel">
+                    <h3>🔍 LIME Explanation</h3>
 
-            <div class="section-heading">
-
-                <div>
-                    <h2>About XAI-IDS</h2>
-                    <p>Project architecture and technologies</p>
-                </div>
-
-            </div>
-
-
-            <div class="about-grid">
-
-                <div>
-                    <h3>MLP Classifier</h3>
                     <p>
-                        Multi-Layer Perceptron model for
-                        network traffic classification.
+                        LIME explains an individual prediction by
+                        showing which features influenced that result.
                     </p>
+
+                    <a href="{{ url_for('lime_report') }}" target="_blank">
+                        View LIME Report
+                    </a>
+
                 </div>
 
-                <div>
-                    <h3>CIC-IDS2017</h3>
-                    <p>
-                        Network intrusion detection dataset
-                        used for model training.
-                    </p>
-                </div>
 
-                <div>
-                    <h3>LIME</h3>
-                    <p>
-                        Explains individual model predictions
-                        using local approximations.
-                    </p>
-                </div>
+                <div class="xai-card">
 
-                <div>
-                    <h3>SHAP</h3>
+                    <h3>📊 SHAP Explanation</h3>
+
                     <p>
-                        Explains feature contributions
+                        SHAP shows how different features contribute
                         to model predictions.
                     </p>
+
+                    <a href="{{ url_for('shap_image') }}" target="_blank">
+                        View SHAP Graph
+                    </a>
+
                 </div>
 
             </div>
@@ -461,36 +754,17 @@
 
 
         <!-- FOOTER -->
-        <footer>
 
-            XAI-IDS | Explainable AI Intrusion Detection System
+        <footer class="footer">
 
-            <p>Academic Project</p>
+            XAI-IDS | Explainable Artificial Intelligence
+            for Network Intrusion Detection
 
         </footer>
 
     </main>
 
 </div>
-
-
-<!-- PROGRESS BAR SCRIPT -->
-<script>
-
-document.querySelectorAll(".progress-fill").forEach(function(bar) {
-
-    const percentage = Number(bar.dataset.percentage);
-
-    if (Number.isFinite(percentage)) {
-
-        bar.style.width =
-            Math.min(100, Math.max(0, percentage)) + "%";
-
-    }
-
-});
-
-</script>
 
 </body>
 </html>

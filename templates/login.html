@@ -1,0 +1,85 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XAI-IDS | Login</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #071426, #102b50);
+            color: white;
+        }
+        .login-card {
+            width: 90%;
+            max-width: 400px;
+            padding: 35px;
+            background: #132640;
+            border: 1px solid #28517d;
+            border-radius: 16px;
+            box-shadow: 0 15px 45px #0008;
+        }
+        h1 { text-align: center; color: #38bdf8; }
+        p { text-align: center; color: #b8c7d9; }
+        label { display: block; margin: 18px 0 7px; }
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #426080;
+            border-radius: 8px;
+            background: #091a30;
+            color: white;
+        }
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: 0;
+            border-radius: 8px;
+            background: #0284c7;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover { background: #0369a1; }
+        .message { color: #fca5a5; text-align: center; }
+        a { color: #38bdf8; }
+        .footer { margin-top: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>🛡 XAI-IDS</h1>
+        <p>Intrusion Detection System</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="footer">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+    </div>
+</body>
+</html>
+```
