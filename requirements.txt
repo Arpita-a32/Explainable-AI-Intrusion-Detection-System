@@ -40,3 +40,4 @@ tqdm==4.70.1
 tzdata==2026.6
 Werkzeug==3.1.9
 wheel==0.48.0
+Flask-Login==0.6.3

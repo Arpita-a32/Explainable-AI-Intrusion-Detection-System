@@ -37089,25 +37089,25 @@
 /***/ })
 /******/ ]);
 //# sourceMappingURL=bundle.js.map </script></head><body>
-        <div class="lime top_div" id="top_div76JQ8EV7RESNA3L"></div>
+        <div class="lime top_div" id="top_divVW2G4TJDIQQE8L6"></div>
         
         <script>
-        var top_div = d3.select('#top_div76JQ8EV7RESNA3L').classed('lime top_div', true);
+        var top_div = d3.select('#top_divVW2G4TJDIQQE8L6').classed('lime top_div', true);
         
             var pp_div = top_div.append('div')
                                 .classed('lime predict_proba', true);
             var pp_svg = pp_div.append('svg').style('width', '100%');
-            var pp = new lime.PredictProba(pp_svg, ["BENIGN", "Bot", "DDoS", "DoS GoldenEye", "DoS Hulk", "DoS Slowhttptest", "DoS slowloris", "FTP-Patator", "PortScan", "SSH-Patator", "Web Attack � Brute Force", "Web Attack � Sql Injection", "Web Attack � XSS"], [0.1001343333932696, 0.029154772932355744, 4.436682696521907e-12, 0.00028849411532311605, 9.755357828866638e-05, 0.003492499096342495, 0.6661222499447886, 9.315022982073733e-06, 0.197251085417735, 5.736775382363315e-08, 0.0030094519790806653, 0.00043918947391945396, 9.976737239681304e-07]);
+            var pp = new lime.PredictProba(pp_svg, ["BENIGN", "Bot", "DDoS", "DoS GoldenEye", "DoS Hulk", "DoS Slowhttptest", "DoS slowloris", "FTP-Patator", "PortScan", "SSH-Patator", "Web Attack � Brute Force", "Web Attack � Sql Injection", "Web Attack � XSS"], [0.25549879805583137, 5.320758665106501e-09, 0.7245696365821801, 0.00022382856653931882, 0.01955550306175806, 0.00010873544823616224, 3.409517995892731e-05, 5.001470731062541e-07, 1.0393592874514067e-06, 1.9548300483565085e-10, 7.85364443821736e-07, 6.715962409451112e-06, 3.567560405559889e-07]);
             
         
         var exp_div;
             var exp = new lime.Explanation(["BENIGN", "Bot", "DDoS", "DoS GoldenEye", "DoS Hulk", "DoS Slowhttptest", "DoS slowloris", "FTP-Patator", "PortScan", "SSH-Patator", "Web Attack � Brute Force", "Web Attack � Sql Injection", "Web Attack � XSS"]);
         
                 exp_div = top_div.append('div').classed('lime explanation', true);
-                exp.show([["min_seg_size_forward > 0.00", 0.320462600666692], ["URG Flag Count <= -0.34", -0.009909746025569396], ["PSH Flag Count > 0.94", 0.008946968656863561], ["0.00 < Fwd Header Length <= 0.00", 0.008023109750420698], ["Idle Mean <= -0.34", -0.00800665372807294], ["Max Packet Length <= -0.46", 0.006576370856817289], ["Packet Length Variance <= -0.29", 0.005982367889797828], ["act_data_pkt_fwd <= -0.05", 0.005198906793857651], ["Active Max <= -0.16", -0.00464626362821237], ["Down/Up Ratio <= 0.38", 0.0043101984206733385]], 6, exp_div);
+                exp.show([["-0.05 < Flow IAT Min <= -0.04", 0.31772113709726], ["-0.50 < Init_Win_bytes_forward <= -0.21", 0.03410044825982084], ["ACK Flag Count > 0.99", 0.027515191325910494], ["Bwd Packets/s <= -0.18", 0.022545018732536202], ["Fwd Packet Length Mean <= -0.21", 0.01513389560698641], ["Avg Bwd Segment Size <= -0.48", 0.013361090246804083], ["Idle Min <= -0.32", 0.010226495638464561], ["-0.24 < Flow Packets/s <= -0.24", -0.006746177629879668], ["Bwd IAT Mean <= -0.20", -0.006653212941410433], ["0.00 < Fwd Header Length <= 0.00", -0.0015048924783253887]], 2, exp_div);
                 
         var raw_div = top_div.append('div');
-            exp.show_raw_tabular([["min_seg_size_forward", "0.00", 0.320462600666692], ["URG Flag Count", "-0.34", -0.009909746025569396], ["PSH Flag Count", "1.48", 0.008946968656863561], ["Fwd Header Length", "0.00", 0.008023109750420698], ["Idle Mean", "-0.34", -0.00800665372807294], ["Max Packet Length", "-0.47", 0.006576370856817289], ["Packet Length Variance", "-0.29", 0.005982367889797828], ["act_data_pkt_fwd", "-0.05", 0.005198906793857651], ["Active Max", "-0.16", -0.00464626362821237], ["Down/Up Ratio", "-1.04", 0.0043101984206733385]], 6, raw_div);
+            exp.show_raw_tabular([["Flow IAT Min", "-0.05", 0.31772113709726], ["Init_Win_bytes_forward", "-0.48", 0.03410044825982084], ["ACK Flag Count", "1.53", 0.027515191325910494], ["Bwd Packets/s", "-0.18", 0.022545018732536202], ["Fwd Packet Length Mean", "-0.27", 0.01513389560698641], ["Avg Bwd Segment Size", "-0.50", 0.013361090246804083], ["Idle Min", "-0.32", 0.010226495638464561], ["Flow Packets/s", "-0.24", -0.006746177629879668], ["Bwd IAT Mean", "-0.20", -0.006653212941410433], ["Fwd Header Length", "0.00", -0.0015048924783253887]], 2, raw_div);
         
         </script>
         </body></html>

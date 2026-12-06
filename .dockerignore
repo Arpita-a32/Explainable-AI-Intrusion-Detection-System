@@ -1,0 +1,12 @@
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+.pytest_cache/
+app_backup.py
+*_backup.html
+*_backup.css
+data/CIC-IDS2017/
+users.db

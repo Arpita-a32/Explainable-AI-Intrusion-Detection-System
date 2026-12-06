@@ -486,4 +486,4 @@ if __name__ == "__main__":
 
     print("XAI-IDS USER DATABASE READY", flush=True)
 
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=False)
