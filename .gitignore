@@ -31,3 +31,4 @@ app_backup.py
 
 # Test cache
 .pytest_cache/
+.venv_broken/
