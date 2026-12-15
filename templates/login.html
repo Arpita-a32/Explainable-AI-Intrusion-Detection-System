@@ -1,85 +1,496 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XAI-IDS | Login</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #071426, #102b50);
-            color: white;
-        }
-        .login-card {
-            width: 90%;
-            max-width: 400px;
-            padding: 35px;
-            background: #132640;
-            border: 1px solid #28517d;
-            border-radius: 16px;
-            box-shadow: 0 15px 45px #0008;
-        }
-        h1 { text-align: center; color: #38bdf8; }
-        p { text-align: center; color: #b8c7d9; }
-        label { display: block; margin: 18px 0 7px; }
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #426080;
-            border-radius: 8px;
-            background: #091a30;
-            color: white;
-        }
-        button {
-            width: 100%;
-            margin-top: 25px;
-            padding: 13px;
-            border: 0;
-            border-radius: 8px;
-            background: #0284c7;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        button:hover { background: #0369a1; }
-        .message { color: #fca5a5; text-align: center; }
-        a { color: #38bdf8; }
-        .footer { margin-top: 20px; text-align: center; }
-    </style>
-</head>
-<body>
-    <div class="login-card">
-        <h1>🛡 XAI-IDS</h1>
-        <p>Intrusion Detection System</p>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XAI-IDS | Secure Login</title>
 
-        {% with messages = get_flashed_messages() %}
-            {% for message in messages %}
-                <div class="message">{{ message }}</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cyan: #42e5ef;
+    --blue: #3988ff;
+    --bg: #070d19;
+    --muted: #91a2ba;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 15%, #112b50 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 85%, #102d43 0%, transparent 38%),
+        var(--bg);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    background: rgba(15, 27, 47, .94);
+    border: 1px solid #263d5c;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 100px rgba(0,0,0,.5);
+}
+
+/* LEFT PANEL */
+
+.brand-panel {
+    position: relative;
+    padding: 45px;
+    background: linear-gradient(145deg, #102b4d, #091629 75%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.brand-panel::before,
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(66,229,239,.12);
+    border-radius: 50%;
+    width: 360px;
+    height: 360px;
+    right: -170px;
+    top: 90px;
+}
+
+.brand-panel::after {
+    width: 470px;
+    height: 470px;
+    right: -225px;
+    top: 35px;
+}
+
+.logo {
+    position: relative;
+    z-index: 2;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+}
+
+.shield {
+    width: 100px;
+    height: 100px;
+    border-radius: 28px;
+    display: grid;
+    place-items: center;
+    font-size: 52px;
+    margin-bottom: 30px;
+    background: linear-gradient(145deg, #164b77, #102c4a);
+    border: 1px solid #397da9;
+    box-shadow: 0 0 45px rgba(66,229,239,.14);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.brand-content h1 {
+    font-size: 39px;
+    line-height: 1.3;
+    margin-bottom: 17px;
+    letter-spacing: -1px;
+}
+
+.brand-content h1 span {
+    color: var(--cyan);
+}
+
+.brand-content p {
+    max-width: 410px;
+    color: #afc1d8;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.features {
+    margin-top: 29px;
+    display: grid;
+    gap: 17px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #d8e7f6;
+}
+
+.feature-icon {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(66,229,239,.12);
+    color: var(--cyan);
+}
+
+.brand-footer {
+    position: relative;
+    z-index: 2;
+    color: #718ba9;
+    font-size: 10px;
+}
+
+/* RIGHT PANEL */
+
+.login-panel {
+    padding: 55px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-label {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.login-panel h2 {
+    font-size: 31px;
+    margin-bottom: 11px;
+    letter-spacing: -.8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* FLASH MESSAGE */
+
+.alert {
+    padding: 13px;
+    border-radius: 9px;
+    margin-bottom: 17px;
+    font-size: 12px;
+    line-height: 1.6;
+    background: rgba(239,68,68,.12);
+    color: #ffb0bd;
+    border: 1px solid rgba(239,68,68,.3);
+}
+
+.alert.success {
+    background: rgba(34,197,94,.12);
+    color: #86efac;
+    border-color: rgba(34,197,94,.3);
+}
+
+/* FORM */
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #dce8f8;
+}
+
+.input-wrap {
+    position: relative;
+    margin-bottom: 23px;
+}
+
+.input-wrap input {
+    width: 100%;
+    padding: 16px 15px 16px 43px;
+    background: #091426;
+    border: 1px solid #2a405d;
+    border-radius: 10px;
+    color: white;
+    font-size: 13px;
+    outline: none;
+    transition: .25s;
+}
+
+.input-wrap input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(66,229,239,.1);
+}
+
+.input-wrap input::placeholder {
+    color: #63748e;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7d9db9;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+/* LOGIN BUTTON */
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 5px;
+    background: linear-gradient(100deg, #1876d5, #2464ed);
+    border: 1px solid #438cf3;
+    border-radius: 10px;
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(39,113,240,.28);
+}
+
+.bottom-text {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 27px;
+}
+
+.bottom-text a {
+    color: var(--cyan);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.bottom-text a:hover {
+    text-decoration: underline;
+}
+
+.security-note {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid #263750;
+    text-align: center;
+    color: #71839d;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 490px;
+    }
+
+    .brand-panel {
+        padding: 30px;
+        min-height: 340px;
+    }
+
+    .brand-content h1 {
+        font-size: 28px;
+    }
+
+    .shield {
+        width: 65px;
+        height: 65px;
+        font-size: 35px;
+        margin: 20px 0;
+    }
+
+    .features {
+        display: none;
+    }
+
+    .brand-footer {
+        margin-top: 25px;
+    }
+
+    .login-panel {
+        padding: 38px 30px;
+    }
+}
+
+@media(max-width: 400px) {
+    body {
+        padding: 12px;
+    }
+
+    .brand-panel,
+    .login-panel {
+        padding: 25px 20px;
+    }
+
+    .login-panel h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT BRAND PANEL -->
+
+    <section class="brand-panel">
+
+        <div class="logo">🛡 XAI-<span>IDS</span></div>
+
+        <div class="brand-content">
+
+            <div class="shield">🛡️</div>
+
+            <h1>
+                Intelligent Security.<br>
+                <span>Explainable AI.</span>
+            </h1>
+
+            <p>
+                An intelligent network intrusion detection
+                platform that identifies suspicious traffic
+                and provides understandable AI-based insights.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    AI-Based Intrusion Detection
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">◈</span>
+                    Explainable AI Insights
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">⌕</span>
+                    LIME & SHAP Analysis
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            XAI-IDS | Explainable AI Intrusion Detection System
+        </div>
+
+    </section>
+
+    <!-- RIGHT LOGIN PANEL -->
+
+    <section class="login-panel">
+
+        <div class="login-label">SECURE AUTHENTICATION</div>
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+            Sign in to access your network security dashboard.
+        </p>
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ 'success' if category == 'success' else '' }}">
+                    {{ message }}
+                </div>
             {% endfor %}
         {% endwith %}
 
+        <!-- LOGIN FORM -->
+
         <form method="POST" action="{{ url_for('login') }}">
-            <label>Email Address</label>
-            <input type="email" name="email" required>
 
-            <label>Password</label>
-            <input type="password" name="password" required>
+            <label for="email">Email Address</label>
 
-            <button type="submit">Login</button>
+            <div class="input-wrap">
+                <span class="input-icon">✉</span>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <label for="password">Password</label>
+
+            <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                SIGN IN →
+            </button>
+
         </form>
 
-        <div class="footer">
+        <!-- REGISTER LINK -->
+
+        <p class="bottom-text">
             Don't have an account?
-            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('register') }}">Create Account</a>
+        </p>
+
+        <div class="security-note">
+            🛡 Secure Access | XAI-IDS
         </div>
-    </div>
+
+    </section>
+
+</div>
+
 </body>
 </html>
-```

@@ -4,113 +4,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XAI-IDS | Security Dashboard</title>
+    <title>XAI-IDS | SOC Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --bg: #070d19;
+            --sidebar: #0b1424;
+            --panel: #101d31;
+            --border: #243650;
+            --text: #edf5ff;
+            --muted: #8da3bd;
+            --cyan: #38d9f5;
+            --green: #35d69a;
+            --red: #ff6485;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 25px;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #081426;
-            color: #e5eefb;
+            font-family: 'Inter', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
         }
 
-        .layout {
-            display: flex;
-            min-height: 100vh;
+        a {
+            text-decoration: none;
         }
-
-        /* SIDEBAR */
 
         .sidebar {
-            width: 245px;
-            background: #0d1d33;
-            border-right: 1px solid #203957;
-            padding: 28px 18px;
+            width: 255px;
             position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 0;
+            inset: 0 auto 0 0;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            padding: 27px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
         }
 
         .brand {
-            color: #38bdf8;
-            font-size: 25px;
-            font-weight: bold;
-            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 5px 7px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #087cae, #345cce);
+            border-radius: 13px;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand-name span {
+            color: var(--cyan);
         }
 
         .brand-subtitle {
-            color: #8297b1;
-            font-size: 12px;
-            margin-bottom: 40px;
+            color: var(--muted);
+            font-size: 10px;
+            margin: 7px 0 37px 62px;
         }
 
         .nav-heading {
-            color: #7187a3;
-            font-size: 11px;
-            letter-spacing: 1.5px;
-            margin: 25px 10px 12px;
+            font-size: 10px;
+            letter-spacing: 1.8px;
+            color: #647b98;
+            font-weight: 700;
+            margin: 20px 12px 12px;
         }
 
         .nav-link {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 12px;
             padding: 13px 14px;
-            color: #aebed2;
-            text-decoration: none;
-            border-radius: 8px;
             margin-bottom: 7px;
-            font-size: 14px;
-            transition: 0.2s;
+            color: #a8bad0;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 13px;
         }
 
         .nav-link:hover,
         .nav-link.active {
-            background: #123b60;
-            color: #38bdf8;
+            background: #12304a;
+            color: var(--cyan);
+            border-color: #22516e;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
         }
 
         .sidebar-bottom {
-            position: absolute;
-            bottom: 25px;
-            left: 18px;
-            right: 18px;
+            margin-top: auto;
+        }
+
+        .system-status {
+            background: #102b2a;
+            border: 1px solid #20564b;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 17px;
+            font-size: 11px;
+            color: #a5e9d1;
+        }
+
+        .status-dot {
+            display: inline-block;
+            height: 8px;
+            width: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            margin-right: 7px;
         }
 
         .logout {
             display: block;
             text-align: center;
-            background: #7f1d35;
-            color: white;
+            background: #401d32;
+            border: 1px solid #71324b;
+            color: #ff9ab0;
             padding: 12px;
-            text-decoration: none;
-            border-radius: 8px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
         }
-
-        .logout:hover {
-            background: #a51e45;
-        }
-
-        /* MAIN CONTENT */
 
         .main {
-            margin-left: 245px;
-            width: calc(100% - 245px);
-            padding: 35px;
+            margin-left: 255px;
+            padding: 30px 36px 25px;
+            max-width: 1800px;
         }
 
         .topbar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            justify-content: space-between;
             flex-wrap: wrap;
-            margin-bottom: 35px;
+            gap: 18px;
+            margin-bottom: 27px;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 9px;
         }
 
         .topbar h1 {
@@ -119,163 +185,218 @@
         }
 
         .topbar p {
-            color: #91a6c0;
-            font-size: 14px;
+            color: var(--muted);
+            font-size: 12px;
         }
 
         .user-badge {
-            background: #142c48;
-            border: 1px solid #28517d;
-            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 11px 15px;
             border-radius: 10px;
-            color: #7dd3fc;
+            font-size: 12px;
         }
 
-        /* HERO */
+        .avatar {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            background: #173b58;
+            border-radius: 9px;
+        }
 
         .hero {
-            background: linear-gradient(120deg, #123b60, #0e263f);
-            border: 1px solid #28517d;
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 28px;
+            background: linear-gradient(115deg, #102d49, #142747 60%, #172344);
+            border: 1px solid #28517a;
+            border-radius: 16px;
+            padding: 29px;
+            margin-bottom: 23px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--cyan);
+            background: #123f57;
+            border: 1px solid #27627a;
+            border-radius: 30px;
+            padding: 6px 11px;
+            font-size: 10px;
+            margin-bottom: 15px;
         }
 
         .hero h2 {
-            color: #7dd3fc;
-            font-size: 23px;
+            font-size: 24px;
             margin-bottom: 12px;
         }
 
         .hero p {
-            color: #c2d4e9;
-            line-height: 1.7;
+            color: #b4c9df;
+            line-height: 1.8;
+            font-size: 13px;
             max-width: 750px;
         }
 
-        /* STAT CARDS */
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 28px 0 15px;
+        }
+
+        .section-heading h2 {
+            font-size: 16px;
+        }
+
+        .section-heading span {
+            font-size: 11px;
+            color: var(--muted);
+        }
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 28px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 26px;
         }
 
         .stat-card {
-            background: #10243c;
-            border: 1px solid #24415f;
+            background: var(--panel);
+            border: 1px solid var(--border);
             border-radius: 13px;
-            padding: 23px;
+            padding: 20px;
         }
 
-        .stat-card h3 {
-            color: #9bb0c9;
-            font-size: 13px;
-            font-weight: normal;
-            margin-bottom: 15px;
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
         }
 
-        .stat-card .number {
-            font-size: 31px;
-            font-weight: bold;
-            color: #e8f3ff;
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
         }
 
-        .total {
-            border-top: 3px solid #38bdf8;
+        .stat-icon {
+            font-size: 18px;
         }
 
-        .benign {
-            border-top: 3px solid #4ade80;
+        .number {
+            font-size: 32px;
+            font-weight: 800;
         }
 
-        .attacks {
-            border-top: 3px solid #fb7185;
+        .stat-note {
+            margin-top: 9px;
+            font-size: 10px;
+            color: #778da8;
         }
-
-        /* PANEL */
 
         .panel {
-            background: #10243c;
-            border: 1px solid #24415f;
-            border-radius: 13px;
-            padding: 25px;
-            margin-bottom: 25px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 23px;
+            margin-bottom: 21px;
         }
 
-        .panel h2 {
-            font-size: 19px;
-            margin-bottom: 12px;
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 9px;
+        }
+
+        .panel-header h2 {
+            font-size: 16px;
         }
 
         .panel-description {
-            color: #91a6c0;
-            font-size: 13px;
-            line-height: 1.6;
-            margin-bottom: 20px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 19px;
         }
 
-        /* UPLOAD */
+        .mini-tag {
+            background: #142c44;
+            border: 1px solid #2a4a68;
+            color: #8bdcf3;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
 
         .upload-box {
-            border: 2px dashed #38658e;
-            border-radius: 12px;
-            padding: 35px 20px;
             text-align: center;
-            background: #0b1c30;
+            background: #0b1728;
+            border: 2px dashed #315d7e;
+            border-radius: 13px;
+            padding: 32px 20px;
         }
 
         .upload-icon {
-            font-size: 37px;
-            margin-bottom: 12px;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .upload-box h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .upload-box p {
+            color: var(--muted);
+            font-size: 11px;
         }
 
         input[type="file"] {
             display: block;
             width: 100%;
-            max-width: 400px;
-            margin: 20px auto;
-            color: #c7d8ea;
-        }
-
-        button {
-            background: #0284c7;
-            border: none;
-            color: white;
-            padding: 13px 25px;
+            max-width: 390px;
+            margin: 17px auto;
+            padding: 10px;
+            color: #b9cce0;
+            background: #14243a;
+            border: 1px solid #304b68;
             border-radius: 8px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            border: 0;
+            background: linear-gradient(100deg, #087eb6, #356de0);
+            color: white;
+            padding: 12px 23px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
         }
-
-        button:hover {
-            background: #0369a1;
-        }
-
-        /* MESSAGES */
 
         .message {
-            padding: 13px;
-            border-radius: 8px;
-            margin-bottom: 17px;
-            line-height: 1.5;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            font-size: 12px;
         }
 
         .error {
-            background: #4c1d2c;
-            color: #fecdd3;
-            border: 1px solid #9f3853;
+            background: #401f2d;
+            color: #ffc1ce;
         }
 
         .success {
-            background: #123d31;
-            color: #bbf7d0;
-            border: 1px solid #267a57;
+            background: #123a32;
+            color: #b2f5d8;
         }
-
-        /* RESULTS */
 
         .table-wrapper {
             overflow-x: auto;
@@ -284,361 +405,318 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 500px;
+            min-width: 460px;
         }
 
         th, td {
-            padding: 13px;
             text-align: left;
-            border-bottom: 1px solid #28415c;
-            font-size: 13px;
+            padding: 14px 13px;
+            border-bottom: 1px solid #253a52;
+            font-size: 11px;
         }
 
         th {
-            color: #7dd3fc;
-            background: #0b1c30;
+            background: #14253a;
+            color: #80dff3;
         }
 
         td {
-            color: #d5e3f2;
+            color: #c9d9eb;
+        }
+
+        .attack-label,
+        .benign-label {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
         }
 
         .attack-label {
-            color: #fb7185;
-            font-weight: bold;
+            background: #482238;
+            color: #ff9bb0;
         }
 
         .benign-label {
-            color: #4ade80;
-            font-weight: bold;
+            background: #143a32;
+            color: #77e5b8;
         }
 
-        /* XAI LINKS */
+        /* TRAFFIC DISTRIBUTION BARS */
 
-        .xai-links {
+        .distribution {
+            margin-top: 22px;
+        }
+
+        .distribution-row {
+            margin-bottom: 20px;
+        }
+
+        .distribution-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            color: #c6d8ea;
+            margin-bottom: 9px;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 13px;
+            background: #22334a;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0;
+            display: block;
+            border-radius: 20px;
+            transition: width 1s ease;
+        }
+
+        .bar-fill.benign {
+            background: linear-gradient(90deg, #15966b, #35d69a);
+        }
+
+        .bar-fill.attack {
+            background: linear-gradient(90deg, #d33b65, #ff6485);
+        }
+
+        .xai-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .xai-card {
-            background: #0b1c30;
-            border: 1px solid #28517d;
-            padding: 22px;
-            border-radius: 11px;
+            background: #0c192b;
+            border: 1px solid #29435f;
+            border-radius: 12px;
+            padding: 21px;
         }
 
         .xai-card h3 {
-            color: #7dd3fc;
-            margin-bottom: 10px;
+            font-size: 14px;
+            margin-bottom: 9px;
         }
 
         .xai-card p {
-            color: #91a6c0;
-            font-size: 13px;
-            line-height: 1.6;
-            margin-bottom: 17px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            min-height: 55px;
+            margin-bottom: 15px;
         }
 
-        .xai-card a {
+        .xai-button {
             display: inline-block;
-            color: white;
-            background: #075985;
-            text-decoration: none;
-            padding: 10px 15px;
+            color: #d8f5ff;
+            background: #174568;
+            border: 1px solid #28658b;
+            padding: 10px 13px;
             border-radius: 7px;
-            font-size: 13px;
-        }
-
-        .xai-card a:hover {
-            background: #0369a1;
+            font-size: 11px;
         }
 
         .footer {
-            color: #7187a3;
             text-align: center;
-            padding: 20px;
-            font-size: 12px;
+            color: #657c97;
+            font-size: 10px;
+            padding: 18px 0 5px;
         }
 
-        @media(max-width: 900px) {
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-            .sidebar {
-                width: 190px;
-            }
-
+        @media(max-width: 1050px) {
             .main {
-                margin-left: 190px;
-                width: calc(100% - 190px);
-                padding: 22px;
+                padding: 25px 22px;
             }
         }
 
-        @media(max-width: 600px) {
-            .layout {
-                display: block;
-            }
-
+        @media(max-width: 760px) {
             .sidebar {
                 position: relative;
                 width: 100%;
-                padding: 18px;
-            }
-
-            .brand-subtitle {
-                margin-bottom: 15px;
+                min-height: auto;
             }
 
             .sidebar-bottom {
-                position: static;
                 margin-top: 15px;
             }
 
             .main {
                 margin-left: 0;
-                width: 100%;
-                padding: 18px;
+                padding: 20px 15px;
             }
 
-            .xai-links {
+            .stats,
+            .xai-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
             }
         }
     </style>
 </head>
 
 <body>
-
 <div class="layout">
 
-    <!-- SIDEBAR -->
-
     <aside class="sidebar">
-
-        <div class="brand">🛡 XAI-IDS</div>
-
-        <div class="brand-subtitle">
-            Explainable Intrusion Detection
+        <div class="brand">
+            <div class="brand-icon">🛡</div>
+            <div class="brand-name">XAI-<span>IDS</span></div>
         </div>
 
-        <div class="nav-heading">MAIN MENU</div>
+        <div class="brand-subtitle">Explainable Intrusion Detection</div>
 
-        <a href="#dashboard" class="nav-link active">
-            ◈ Dashboard
-        </a>
+        <div class="nav-heading">WORKSPACE</div>
+        <a href="#dashboard" class="nav-link active">▦ Overview</a>
+        <a href="#upload" class="nav-link">⇧ Dataset Analysis</a>
+        <a href="#results" class="nav-link">▤ Predictions</a>
 
-        <a href="#upload" class="nav-link">
-            ↑ Upload Dataset
-        </a>
-
-        <a href="#results" class="nav-link">
-            ▤ Predictions
-        </a>
-
-        <div class="nav-heading">EXPLAINABLE AI</div>
-
-        <a href="#explanations" class="nav-link">
-            ◉ LIME & SHAP
-        </a>
+        <div class="nav-heading">INTELLIGENCE</div>
+        <a href="#explanations" class="nav-link">◉ Explainable AI</a>
 
         <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Application interface active
+            </div>
             <a href="{{ url_for('logout') }}" class="logout">
-                ↪ Logout
+                ↪ Sign Out
             </a>
         </div>
-
     </aside>
-
-
-    <!-- MAIN CONTENT -->
 
     <main class="main" id="dashboard">
 
-        <!-- TOP BAR -->
-
         <header class="topbar">
-
             <div>
-                <h1>Security Dashboard</h1>
-
-                <p>
-                    AI-powered Network Intrusion Detection System
-                </p>
+                <div class="eyebrow">SECURITY INTELLIGENCE PLATFORM</div>
+                <h1>Security Operations Center</h1>
+                <p>Explainable AI Network Intrusion Detection System</p>
             </div>
 
             <div class="user-badge">
-                👤 {{ user.name }}
+                <div class="avatar">👤</div>
+                {{ user.name }}
             </div>
-
         </header>
 
-
-        <!-- WELCOME SECTION -->
-
         <section class="hero">
-
-            <h2>Welcome to XAI-IDS 🚀</h2>
-
+            <div class="hero-tag">✦ AI-POWERED SECURITY ANALYTICS</div>
+            <h2>Welcome to XAI-IDS</h2>
             <p>
-                Monitor network traffic using an AI-based intrusion
-                detection system. Upload your network traffic dataset
-                to identify suspicious activities and understand model
-                predictions through Explainable AI techniques such as
-                LIME and SHAP.
+                Analyze network traffic datasets using a trained
+                Multi-Layer Perceptron model. Identify suspicious
+                traffic patterns and understand model predictions
+                through LIME and SHAP explainability techniques.
             </p>
-
         </section>
 
-
-        <!-- FLASH MESSAGES -->
-
         {% with messages = get_flashed_messages(with_categories=true) %}
-
             {% for category, message in messages %}
-
                 <div class="message {{ 'success' if category == 'success' else 'error' }}">
                     {{ message }}
                 </div>
-
             {% endfor %}
-
         {% endwith %}
 
-
-        <!-- ERROR MESSAGE -->
-
         {% if error %}
-
-            <div class="message error">
-                {{ error }}
-            </div>
-
+            <div class="message error">{{ error }}</div>
         {% endif %}
 
-
-        <!-- STATISTICS -->
+        <div class="section-heading">
+            <h2>Security Overview</h2>
+            <span>Current analysis session</span>
+        </div>
 
         <section class="stats">
-
-            <div class="stat-card total">
-
-                <h3>Total Analyzed Records</h3>
-
-                <div class="number">
-                    {{ total if total is defined else 0 }}
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-label">Total Analyzed Records</div>
+                    <div class="stat-icon">▤</div>
                 </div>
-
+                <div class="number">{{ total if total is defined else 0 }}</div>
+                <div class="stat-note">Records processed by the model</div>
             </div>
 
-
-            <div class="stat-card benign">
-
-                <h3>Benign Traffic</h3>
-
-                <div class="number">
-                    {{ benign if benign is defined else 0 }}
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-label">Benign Traffic</div>
+                    <div class="stat-icon">✓</div>
                 </div>
-
+                <div class="number">{{ benign if benign is defined else 0 }}</div>
+                <div class="stat-note">Predicted normal traffic records</div>
             </div>
 
-
-            <div class="stat-card attacks">
-
-                <h3>Detected Attacks</h3>
-
-                <div class="number">
-                    {{ attacks if attacks is defined else 0 }}
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-label">Detected Attacks</div>
+                    <div class="stat-icon">⚠</div>
                 </div>
-
+                <div class="number">{{ attacks if attacks is defined else 0 }}</div>
+                <div class="stat-note">Records classified as non-benign</div>
             </div>
-
         </section>
-
-
-        <!-- CSV UPLOAD -->
 
         <section class="panel" id="upload">
-
-            <h2>📁 Upload Network Traffic Dataset</h2>
+            <div class="panel-header">
+                <h2>⇧ Dataset Analysis</h2>
+                <span class="mini-tag">CSV UPLOAD</span>
+            </div>
 
             <p class="panel-description">
-                Upload a compatible CIC-IDS2017 CSV file for
-                intrusion detection and prediction analysis.
-                The application processes up to 5,000 rows per upload.
+                Upload a compatible CIC-IDS2017 network traffic CSV file.
+                Up to 5,000 rows are processed per upload.
             </p>
 
-            <form
-                action="{{ url_for('upload') }}"
-                method="POST"
-                enctype="multipart/form-data"
-            >
-
+            <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
                 <div class="upload-box">
-
                     <div class="upload-icon">📊</div>
+                    <h3>Upload Network Traffic Dataset</h3>
+                    <p>Select a CSV file from your computer</p>
 
-                    <h3>Select Network Traffic CSV</h3>
+                    <input type="file" name="file" accept=".csv" required>
 
-                    <p class="panel-description">
-                        Supported format: CSV
-                    </p>
-
-                    <input
-                        type="file"
-                        name="file"
-                        accept=".csv"
-                        required
-                    >
-
-                    <button type="submit">
-                        Analyze Network Traffic
+                    <button type="submit" class="primary-btn">
+                        Analyze Network Traffic →
                     </button>
-
                 </div>
-
             </form>
-
         </section>
 
-
-        <!-- PREDICTION RESULTS -->
-
         {% if uploaded %}
-
         <section class="panel" id="results">
-
-            <h2>📈 Prediction Results</h2>
+            <div class="panel-header">
+                <h2>▤ Prediction Results</h2>
+                <span class="mini-tag">MLP MODEL OUTPUT</span>
+            </div>
 
             <p class="panel-description">
-                Results generated by the trained Multi-Layer Perceptron model.
+                Prediction results generated by the trained model.
                 Showing up to 20 records.
             </p>
 
             <div class="table-wrapper">
-
                 <table>
-
                     <thead>
                         <tr>
-                            <th>Record</th>
+                            <th>Record ID</th>
                             <th>Predicted Class</th>
-                            <th>Status</th>
+                            <th>Classification Status</th>
                         </tr>
                     </thead>
-
                     <tbody>
-
                         {% for result in results %}
-
                         <tr>
-
-                            <td>{{ loop.index }}</td>
-
+                            <td>#{{ loop.index }}</td>
                             <td>{{ result.prediction }}</td>
-
                             <td>
                                 {% if result.prediction|string|upper == 'BENIGN' %}
                                     <span class="benign-label">BENIGN</span>
@@ -646,125 +724,110 @@
                                     <span class="attack-label">SUSPICIOUS</span>
                                 {% endif %}
                             </td>
-
                         </tr>
-
                         {% endfor %}
-
                     </tbody>
-
                 </table>
-
             </div>
 
-            <br>
-
-            <p class="panel-description">
-                Prediction counts by class:
-            </p>
+            <div class="section-heading">
+                <h2>Traffic Class Distribution</h2>
+                <span>Prediction counts and percentages</span>
+            </div>
 
             <div class="table-wrapper">
-
                 <table>
-
                     <thead>
                         <tr>
                             <th>Traffic Class</th>
                             <th>Number of Records</th>
                         </tr>
                     </thead>
-
                     <tbody>
-
                         {% for label, count in class_counts.items() %}
-
                         <tr>
                             <td>{{ label }}</td>
                             <td>{{ count }}</td>
                         </tr>
-
                         {% endfor %}
-
                     </tbody>
-
                 </table>
-
             </div>
 
-        </section>
+            <div class="distribution">
+                {% for label, count in class_counts.items() %}
+                    {% set percentage = ((count|float / total|float) * 100) if total|float > 0 else 0 %}
+                    <div class="distribution-row">
+                        <div class="distribution-info">
+                            <span>{{ label }}</span>
+                            <span>{{ percentage|round(2) }}% ({{ count }} records)</span>
+                        </div>
 
+                        <div class="bar-bg">
+                            <div
+                                class="bar-fill {{ 'benign' if label|string|upper == 'BENIGN' else 'attack' }}"
+                                data-width="{{ percentage|round(2) }}">
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
         {% endif %}
 
-
-        <!-- XAI SECTION -->
-
         <section class="panel" id="explanations">
-
-            <h2>🧠 Explainable AI Analysis</h2>
+            <div class="panel-header">
+                <h2>◈ Explainable AI Intelligence</h2>
+                <span class="mini-tag">LIME + SHAP</span>
+            </div>
 
             <p class="panel-description">
-                Understand why the machine learning model makes
-                a particular prediction using LIME and SHAP.
+                Explore model explanations to understand the features
+                influencing individual predictions and overall model output.
             </p>
 
             {% if xai_message %}
-
-                <div class="message success">
-                    {{ xai_message }}
-                </div>
-
+                <div class="message success">{{ xai_message }}</div>
             {% endif %}
 
-            <div class="xai-links">
-
+            <div class="xai-grid">
                 <div class="xai-card">
-
-                    <h3>🔍 LIME Explanation</h3>
-
+                    <h3>◉ LIME Explanation</h3>
                     <p>
-                        LIME explains an individual prediction by
-                        showing which features influenced that result.
+                        LIME helps explain the features influencing
+                        an individual model prediction.
                     </p>
-
-                    <a href="{{ url_for('lime_report') }}" target="_blank">
-                        View LIME Report
+                    <a href="{{ url_for('lime_report') }}" target="_blank" class="xai-button">
+                        Open LIME Report →
                     </a>
-
                 </div>
 
-
                 <div class="xai-card">
-
-                    <h3>📊 SHAP Explanation</h3>
-
+                    <h3>▥ SHAP Explanation</h3>
                     <p>
-                        SHAP shows how different features contribute
-                        to model predictions.
+                        SHAP explains feature contributions and helps
+                        understand how features influence predictions.
                     </p>
-
-                    <a href="{{ url_for('shap_image') }}" target="_blank">
-                        View SHAP Graph
+                    <a href="{{ url_for('shap_image') }}" target="_blank" class="xai-button">
+                        View SHAP Graph →
                     </a>
-
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- FOOTER -->
-
         <footer class="footer">
-
-            XAI-IDS | Explainable Artificial Intelligence
-            for Network Intrusion Detection
-
+            XAI-IDS · Explainable Artificial Intelligence for Network Intrusion Detection
         </footer>
 
     </main>
-
 </div>
+
+<script>
+    document.querySelectorAll(".bar-fill").forEach(function(bar) {
+        const width = parseFloat(bar.dataset.width) || 0;
+        bar.style.width = Math.min(100, Math.max(0, width)) + "%";
+    });
+</script>
 
 </body>
 </html>

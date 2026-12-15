@@ -1,0 +1,36 @@
+
+XAI-IDS MODEL COMPARISON
+
+Dataset: CIC-IDS2017
+Algorithm: Multi-Layer Perceptron (MLP)
+
+1. ORIGINAL MODEL
+Accuracy: 99.33%
+Weighted Precision: 99.15%
+Weighted Recall: 99.33%
+Weighted F1-score: 99.18%
+Macro Recall: 0.71
+Macro F1-score: 0.72
+
+2. BALANCED MODEL - OVERSAMPLING TARGET 3000
+Accuracy: 97.49%
+Macro Precision: 0.68
+Macro Recall: 0.93
+Macro F1-score: 0.75
+
+3. BALANCED MODEL - OVERSAMPLING TARGET 1000
+Accuracy: 98.89%
+Macro Precision: 0.77
+Macro Recall: 0.90
+Macro F1-score: 0.81
+
+CONCLUSION:
+The balanced model with an oversampling target of 1000
+achieved the highest macro F1-score among these experiments.
+It improved minority-class detection compared with the
+original model while retaining high overall accuracy.
+
+LIMITATION:
+SQL Injection, Infiltration and Heartbleed were excluded
+because the sampled dataset contained fewer than 20 records
+for each class. Further data and testing are required.

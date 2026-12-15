@@ -32,3 +32,10 @@ app_backup.py
 # Test cache
 .pytest_cache/
 .venv_broken/
+# Generated evaluation outputs
+evaluation_results/
+balanced_explanations/
+
+# Model backups and experimental models
+models_backup_before_balancing/
+models_balanced/

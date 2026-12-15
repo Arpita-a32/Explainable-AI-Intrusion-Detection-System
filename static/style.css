@@ -630,3 +630,134 @@ body {
 .stat-card {
     background: #111e33;
 }
+/* XAI-IDS AUTHENTICATION REDESIGN */
+
+:root {
+    --bg: #070d1b;
+    --card: #101f35;
+    --blue: #38bdf8;
+    --cyan: #22d3ee;
+    --text: #e8f1ff;
+    --muted: #94a9c4;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at top, #12395a, transparent 50%),
+        var(--bg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid #254866;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.logo {
+    text-align: center;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.tagline {
+    text-align: center;
+    color: var(--cyan);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.description {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.auth-card label {
+    display: block;
+    font-size: 12px;
+    margin: 15px 0 8px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    background: #091629;
+    border: 1px solid #294563;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(34,211,238,.12);
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(90deg,#0284c7,#0891b2);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-card button:hover {
+    filter: brightness(1.15);
+}
+
+.forgot-link {
+    text-align: right;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.auth-card a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+.bottom-text {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 25px;
+}
+
+.alert {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    background: #26354a;
+    color: #bae6fd;
+    font-size: 12px;
+}
