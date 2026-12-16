@@ -41,3 +41,4 @@ balanced_explanations/
 models_backup_before_balancing/
 models_balanced/
 data/processed/
+/data/CIC-IDS2017/
