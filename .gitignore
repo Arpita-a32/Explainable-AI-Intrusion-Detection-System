@@ -1,4 +1,5 @@
 
+
 # Python cache
 __pycache__/
 *.pyc
@@ -39,3 +40,4 @@ balanced_explanations/
 # Model backups and experimental models
 models_backup_before_balancing/
 models_balanced/
+data/processed/
